@@ -26,7 +26,7 @@ This is the backend RESTful API for the [frontend](../frontend) of the project‚Ä
 
 ## Prerequisites
 
-- PHP >= 8.0
+- PHP >= 8.2
 - Composer
 - MySQL or compatible database
 - Node.js & npm (for Laravel Mix/assets, if needed)
@@ -47,7 +47,7 @@ This is the backend RESTful API for the [frontend](../frontend) of the project‚Ä
 3. **Copy and configure environment:**
    ```bash
    cp .env.example .env
-   # Edit .env and set database, mail, and PayPal credentials
+   # Edit .env and set database, mail and PayPal credentials, and a random EXPORT_SECRET
    ```
 
 4. **Generate app key:**
@@ -97,7 +97,7 @@ This is the backend RESTful API for the [frontend](../frontend) of the project‚Ä
 - **Frontend:** [../frontend](../frontend)
 
 ## License
-This project is licensed for **personal, educational, or non-commercial use only**. See the [LICENSE](LICENSE) file for details.
+This project is licensed for **personal, educational, or non-commercial use only**. See the [LICENCE](LICENCE) file for details.
 
 
 > Built with ‚ù§Ô∏è using Laravel.

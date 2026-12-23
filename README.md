@@ -58,9 +58,9 @@ A hybrid recommender built in Python and served as a **Flask microservice** ([`b
 
 | Approach | How it works |
 |----------|--------------|
-| **Popularity-based** | Top 15 products with at least 100 ratings and an average above 3 — for new users |
+| **Popularity-based** | Top 15 products with more than 100 ratings and an average above 3 — for new users |
 | **Content-based** | Product descriptions and categories vectorised with `CountVectorizer` (bag-of-words), compared with **cosine similarity** |
-| **Collaborative filtering** | Users clustered with **K-Means** on their ratings; the number of clusters is chosen with the elbow method and updated automatically with `KneeLocator`. Products with fewer than 5 ratings and users with fewer than 10 ratings are filtered out |
+| **Collaborative filtering** | Users clustered with **K-Means** on their ratings; the number of clusters is chosen with the elbow method and updated automatically with `KneeLocator`. Only products with more than 5 ratings and users with more than 10 ratings are kept |
 
 The Laravel API calls the service and exposes the results through `/api/recommendations/...`.
 
@@ -113,7 +113,7 @@ Sequence diagrams: [user registration with OTP](docs/uml/sequence-registration.p
 # Backend
 cd backend
 composer install
-cp .env.example .env        # configure MySQL, mail and PayPal keys
+cp .env.example .env        # configure MySQL, mail, PayPal keys and EXPORT_SECRET
 php artisan key:generate
 php artisan migrate --seed
 php artisan serve           # http://localhost:8000
@@ -128,6 +128,8 @@ cd ../../frontend
 npm install
 npm run dev                 # http://localhost:5173
 ```
+
+`EXPORT_SECRET` is shared by Laravel and the recommender: with it set in `backend/.env`, the recommender asks the API to re-export products and reviews to CSV every minute. Without it, the service still runs on the CSV files already in `backend/storage/app/`. The models are computed at startup, so restart the service to use fresh data.
 
 ## 🔭 Future Work
 
